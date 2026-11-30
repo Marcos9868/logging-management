@@ -4,37 +4,15 @@
 #include <time.h>
 #include <string.h>
 #include <stdbool.h>
+#include "level.h"
+#include "status.h"
+#include "log.h"
 
 // Define
 #define LOG_TITLE_SIZE 50
 #define LOG_CAPACITY 100
 size_t initial = 0;
 size_t count = 0;
-
-struct Log {
-  time_t createdAt;
-  char *description;
-  uint32_t id;
-  int level;
-  char logTitle[LOG_TITLE_SIZE];
-};
-
-typedef enum {
-  LOG_LEVEL_DEBUG = 10,
-  LOG_LEVEL_INFO = 20,
-  LOG_LEVEL_WARNING = 30,
-  LOG_LEVEL_ERROR = 40,
-  LOG_LEVEL_CRITICAL = 50
-} LogLevel;
-
-enum LogStatus {
-  LOG_ERR_NULL_OUT = -5,
-  LOG_ERR_NO_MEMORY = -4,
-  LOG_ERR_INVALID_TIME = -3,
-  LOG_ERR_INVALID_LEVEL = -2,
-  LOG_ERR_INVALID_TITLE = -1,
-  LOG_OK = 1
-};
 
 void log_free(struct Log *log);
 void log_init(struct Log *log);
