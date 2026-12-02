@@ -9,4 +9,5 @@ typedef enum {
   LOG_LEVEL_CRITICAL = 50
 } LogLevel;
 
+int is_valid_level(int level);
 #endif
